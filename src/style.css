@@ -1,0 +1,66 @@
+body {
+    background-color: #000000; /* NRealなどのARグラスでは黒が透明になります */
+    color: #00ff00; /* 視認性の高い明るい緑 (HUD風) */
+    font-family: 'Courier New', Courier, monospace; /* 等幅フォント */
+    margin: 0;
+    overflow: hidden; /* スクロールバーを出さない */
+    width: 100vw;
+    height: 100vh;
+}
+
+#app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hud-element {
+    position: absolute;
+    cursor: grab;
+    user-select: none; /* ドラッグ中のテキスト選択防止 */
+    background-color: rgba(0, 0, 0, 0.5); /* 文字の背景を少しだけ暗くして視認性向上（完全透明が良い場合はrgba(0,0,0,0)に） */
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 255, 0, 0.3); /* 薄い枠線 */
+    transition: background-color 0.2s;
+}
+
+.hud-element:active {
+    cursor: grabbing;
+    border-color: rgba(0, 255, 0, 0.8);
+}
+
+/* デフォルト位置: 左上 */
+#clock {
+    top: 20px;
+    left: 20px;
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+/* デフォルト位置: 時計の下 */
+#timer {
+    top: 100px;
+    left: 20px;
+    font-size: 2rem;
+}
+
+#instructions {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: rgba(0, 255, 0, 0.5);
+    text-align: right;
+    pointer-events: none;
+}
+
+.fade-out {
+    animation: fadeOut 5s forwards;
+    animation-delay: 5s;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}

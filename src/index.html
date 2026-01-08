@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR HUD Clock & Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- 説明用のヒント -->
+        <div id="instructions" class="fade-out">
+            <p>ドラッグ: 位置移動</p>
+            <p>ホイール: サイズ変更</p>
+            <p>クリック(タイマー): スタート/ストップ</p>
+            <p>ダブルクリック(タイマー): リセット</p>
+        </div>
+
+        <div id="clock" class="hud-element">
+            <span id="time-display">00:00:00</span>
+        </div>
+
+        <div id="timer" class="hud-element">
+            <span id="timer-display">00:00:00</span>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
